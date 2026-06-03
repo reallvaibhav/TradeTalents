@@ -1,0 +1,253 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body, #root {
+  min-height: 100%;
+  background-color: #0A0A0F;
+  color: #F1F5F9;
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --bg-color: #0A0A0F;
+  --surface-color: #111118;
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-bg: rgba(17, 17, 24, 0.6);
+  --primary: #2DD4BF;
+  --accent: #7C3AED;
+  --warm-pop: #F97316;
+  --text-primary: #F1F5F9;
+  --text-muted: #94A3B8;
+  
+  --font-hero: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-code: "JetBrains Mono", monospace;
+}
+
+body {
+  text-align: center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary) !important;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  background-color: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--glass-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+}
+
+/* Animations */
+@keyframes float-drift {
+  0% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-10px) translateX(10px); }
+  66% { transform: translateY(5px) translateX(-5px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+
+@keyframes mesh-morph {
+  0% { filter: blur(100px) hue-rotate(0deg); transform: scale(1); }
+  50% { filter: blur(120px) hue-rotate(30deg); transform: scale(1.1); }
+  100% { filter: blur(100px) hue-rotate(0deg); transform: scale(1); }
+}
+
+@keyframes stagger-fade {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(249, 115, 22, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes grid-drift {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes blob-morph {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  25% { transform: translate(20px, -20px) scale(1.1); opacity: 0.5; }
+  50% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.4; }
+  75% { transform: translate(10px, 10px) scale(1.05); opacity: 0.5; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+  25% { transform: translateY(-40px) translateX(15px); opacity: 0.8; }
+  50% { transform: translateY(-80px) translateX(-10px); opacity: 1; }
+  75% { transform: translateY(-40px) translateX(-20px); opacity: 0.8; }
+  100% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+  25% { transform: translateY(-30px) translateX(20px); opacity: 0.8; }
+  50% { transform: translateY(-60px) translateX(-20px); opacity: 1; }
+  75% { transform: translateY(-30px) translateX(-40px); opacity: 0.8; }
+  100% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.glowing-btn-orange {
+  background-color: var(--warm-pop);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: shimmer-pulse 2s infinite;
+  text-decoration: none;
+  display: inline-block;
+}
+.glowing-btn-orange:hover {
+  background-color: #ff8c3a;
+  transform: scale(1.05);
+  color: white;
+  text-decoration: none;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Forms & Auth */
+.auth-container {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.auth-box {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.auth-title {
+  font-family: var(--font-hero);
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.auth-input, .form-control, .form-select, input[type="text"], input[type="number"], input[type="date"], textarea {
+  background-color: rgba(17, 17, 24, 0.8) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+}
+
+.auth-input:focus, .form-control:focus, .form-select:focus, input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, textarea:focus {
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.4) !important;
+  border-color: var(--primary) !important;
+  outline: none;
+}
+
+.auth-label, label {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+  text-align: left;
+}
+
+.page-container {
+  min-height: calc(100vh - 80px);
+  padding: 40px 20px;
+  position: relative;
+}
+
+.table {
+  color: var(--text-primary) !important;
+}
+
+.table-glass {
+  background: var(--glass-bg) !important;
+}
